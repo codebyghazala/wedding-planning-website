@@ -1,0 +1,146 @@
+/*=========================================================
+  06. Slider
+===========================================================*/
+.cs_slider {
+  position: relative;
+}
+
+.slick-arrow {
+  cursor: pointer;
+}
+
+.cs_slider_container {
+  overflow: hidden;
+
+  .swiper-slide {
+    transition: all 0.3s ease;
+  }
+}
+
+.cs_overflow_visible {
+  .cs_slider_container {
+    overflow: visible;
+
+    .swiper-slide {
+      opacity: 0;
+    }
+
+    .swiper-slide-active {
+      opacity: 1;
+    }
+  }
+}
+
+.slick-slide>div {
+  display: flex;
+  flex-direction: column;
+}
+
+.cs_slider_gap_32 {
+  .slick-slide {
+    padding-inline-start: 16px;
+    padding-inline-end: 16px;
+  }
+
+  .slick-list {
+    margin-inline-start: -16px;
+    margin-inline-end: -16px;
+  }
+}
+
+.cs_slider_gap_20 {
+  .slick-slide {
+    padding-inline-start: 20px;
+    padding-inline-end: 20px;
+  }
+
+  .slick-list {
+    margin-inline-start: -20px;
+    margin-inline-end: -20px;
+  }
+}
+
+.cs_slider_gap_24 {
+  .slick-slide {
+    padding-inline-start: 12px;
+    padding-inline-end: 12px;
+  }
+
+  .slick-list {
+    margin-inline-start: -12px;
+    margin-inline-end: -12px;
+  }
+}
+
+.cs_slider_gap_66 {
+  .slick-slide {
+    padding-inline-start: 33px;
+    padding-inline-end: 33px;
+  }
+
+  .slick-list {
+    margin-inline-start: -33px;
+    margin-inline-end: -33px;
+  }
+}
+
+.cs_slider_arrows.cs_style_1 {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 50px;
+  z-index: 55;
+
+  .cs_left_arrow,
+  .cs_right_arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    color: var(--primary-color);
+    transition: all 0.3s ease;
+
+    &:hover {
+      color: var(--hover-strong-color);
+    }
+  }
+
+  @media (max-width:991px) {
+    position: initial;
+    justify-content: center;
+  }
+}
+
+/*==============================================
+ Gallery Slider
+================================================*/
+.cs_nav_thumbnail {
+  height: 240px;
+  cursor: pointer;
+
+  img {
+    height: 100%;
+  }
+
+  @media (max-width:1199px) {
+    height: 200px;
+  }
+
+  @media (max-width:991px) {
+    height: auto;
+  }
+}
+
+.swiper.cs_single_property_slider {
+  @media (max-width:767px) {
+    margin-bottom: 24px;
+  }
+}

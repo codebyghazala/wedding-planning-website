@@ -1,0 +1,676 @@
+/*============================================================
+  04. General
+==============================================================*/
+
+/*=====================================  
+  Classess for Fonts Size  
+=======================================*/
+
+.cs_fs_14 {
+  font-size: 14px;
+  line-height: 2em;
+}
+
+.cs_fs_16 {
+  font-size: 16px;
+  line-height: 1.5em;
+}
+
+.cs_fs_20 {
+  font-size: 20px;
+  line-height: 1.5em;
+}
+
+.cs_fs_32 {
+  font-size: 32px;
+  line-height: 1.25em;
+}
+
+.cs_fs_40 {
+  font-size: 40px;
+  line-height: 1.2em;
+
+  @media (max-width: 1399px) {
+    font-size: 36px;
+  }
+
+  @media (max-width: 1199px) {
+    font-size: 32px;
+  }
+
+  @media (max-width: 767px) {
+    font-size: 30px;
+  }
+}
+
+.cs_fs_48 {
+  font-size: 48px;
+  line-height: 1.166em;
+
+  @media (max-width: 991px) {
+    font-size: 42px;
+  }
+
+  @media (max-width: 767px) {
+    font-size: 38px;
+  }
+
+  @media (max-width: 400px) {
+    font-size: 32px;
+  }
+}
+
+.cs_fs_64 {
+  font-size: 64px;
+  line-height: 1em;
+
+  @media (max-width: 991px) {
+    font-size: 60px;
+  }
+
+  @media (max-width: 767px) {
+    font-size: 50px;
+  }
+
+  @media (max-width: 575px) {
+    font-size: 42px;
+  }
+}
+
+/*=====================================  
+  Classess for Fonts Weight
+=======================================*/
+.cs_normal {
+  font-weight: 400;
+}
+
+.cs_medium {
+  font-weight: 500;
+}
+
+.cs_semibold {
+  font-weight: 600;
+}
+
+.cs_bold {
+  font-weight: 700;
+}
+
+/*=====================================  
+  Classess for Fonts Color
+=======================================*/
+
+.cs_secondary_color {
+  color: var(--light-fixed-color);
+}
+
+.cs_gray_color {
+  color: var(--gray-color);
+}
+
+.cs_white_color {
+  color: var(--white-color);
+}
+
+.cs_secondary_color {
+  color: var(--light-fixed-color);
+}
+
+.cs_primary_color {
+  color: var(--primary-color);
+}
+
+/*=====================================  
+  Classess for Fonts Family 
+=======================================*/
+.cs_primary_font {
+  font-family: var(--primary-font);
+}
+
+.cs_secondary_font {
+  font-family: var(--secondary-font);
+}
+
+/*=============================================  
+  Classess for Background Size & Colors
+===============================================*/
+.cs_primary_bg {
+  background-color: var(--brand-color);
+}
+
+.cs_gray_bg {
+  background-color: var(--gray-color);
+}
+
+.cs_secondary_bg {
+  background-color: var(--secondary-color);
+}
+
+.cs_white_bg {
+  background-color: var(--surface-color);
+}
+
+.cs_bg_filled {
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.cs_img_border {
+  img {
+    width: 100%;
+    border: 16px solid var(--surface-color);
+    box-shadow: 0px 5px 20px 0px rgba(0, 0, 0, 0.05);
+  }
+
+  @media (max-width: 767px) {
+    img {
+      border-width: 8px;
+    }
+  }
+}
+
+/*=============================================  
+  Classess for Button Components
+===============================================*/
+.cs_btn_style_1 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 40px;
+  font-size: 16px;
+  font-weight: 700;
+  background: var(--light-fixed-color);
+  color: var(--dark-fixed-color);
+  text-align: center;
+  min-height: 44px;
+  overflow: hidden;
+  border: none;
+  position: relative;
+  text-transform: uppercase;
+  transition: all 0.6s ease;
+
+  >* {
+    position: relative;
+    z-index: 1;
+  }
+
+  &.cs_light_border {
+    &:hover {
+      border: 1px solid var(--light-fixed-color);
+    }
+  }
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 20px;
+    height: 20px;
+    background-color: var(--brand-color);
+    border: 1px solid currentColor;
+  }
+
+  &::after {
+    left: -32px;
+    transform: translate(-50%, -50%);
+  }
+
+  &::before {
+    right: -32px;
+    transform: translate(50%, -50%);
+  }
+
+  &:hover {
+    color: var(--on-brand-color);
+
+    &::before {
+      animation: criss-cross-right 0.8s both;
+    }
+
+    &::after {
+      animation: criss-cross-left 0.8s both;
+    }
+  }
+
+  &.cs_brown {
+    background: var(--brand-color);
+    color: var(--on-brand-color);
+    border: 1px solid var(--brand-color);
+
+    &::before,
+    &::after {
+      background-color: var(--secondary-color);
+    }
+
+    &:hover {
+      color: var(--primary-color);
+    }
+  }
+}
+
+.cs_link_btn {
+  display: inline-flex;
+  position: relative;
+
+  &::before {
+    content: "";
+    width: 100%;
+    height: 1px;
+    background-color: var(--primary-color);
+    position: absolute;
+    bottom: 0;
+    inset-inline-start: 0;
+    transform: scale(1, 1);
+    transition: transform 0.3s ease;
+    transform-origin: top left;
+  }
+
+  &:hover {
+    &::before {
+      transform: scale(0, 1);
+      transform-origin: top right;
+    }
+  }
+}
+
+.cs_player_btn_style_1 {
+  height: 100px;
+  width: 100px;
+  color: var(--white-color);
+  position: relative;
+  border-radius: 50px;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translateX(-50%) translateY(-50%);
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--gray-color);
+    border-radius: 50%;
+  }
+
+  &::after {
+    z-index: 1;
+  }
+
+  &::before {
+    z-index: 0;
+    animation: pulse-border 1500ms linear infinite;
+  }
+
+  svg {
+    position: relative;
+    margin-left: 5px;
+    z-index: 2;
+  }
+
+  &:hover {
+    &::before {
+      animation-play-state: paused;
+    }
+  }
+
+  @media (max-width: 575px) {
+    height: 70px;
+    width: 70px;
+  }
+}
+
+.cs_scrolltop_btn {
+  width: 55px;
+  height: 55px;
+  position: fixed;
+  bottom: 20px;
+  inset-inline-end: 20px;
+  z-index: 111;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(70px);
+  color: var(--on-brand-color);
+  background-color: var(--brand-color);
+  border: 1px solid var(--secondary-color);
+  transition: all 0.3s ease-in-out;
+
+  span {
+    animation: slide-up 2s linear infinite;
+  }
+
+  i {
+    text-shadow: 0px 11px 0px currentColor;
+  }
+
+  &.active {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-up {
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/*=============================================  
+  Classess for Utility Components
+===============================================*/
+.cs_mp_0 {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cs_center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cs_center_column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/*=============================================  
+  Bootstrap Classess 
+===============================================*/
+.cs_gap_y_40 {
+  gap: 40px 0;
+
+  @media (max-width: 991px) {
+    gap: 30px 0;
+  }
+}
+
+.cs_gap_y_30 {
+  gap: 30px 0;
+}
+
+.cs_gap_y_64 {
+  gap: 64px 0;
+
+  @media (max-width: 991px) {
+    gap: 30px 0;
+  }
+}
+
+.cs_row_gap_40 {
+  margin-inline-start: -20px;
+  margin-inline-end: -20px;
+
+  >* {
+    padding-inline-start: 20px;
+    padding-inline-end: 20px;
+  }
+
+  @media (max-width: 991px) {
+    margin-inline-start: -12px;
+    margin-inline-end: -12px;
+
+    >* {
+      padding-inline-start: 12px;
+      padding-inline-end: 12px;
+    }
+  }
+}
+
+.cs_padding_0 {
+  padding-inline-start: 0 !important;
+  padding-inline-end: 0 !important;
+
+  >* {
+    padding-inline-start: 0 !important;
+    padding-inline-end: 0 !important;
+  }
+}
+
+/*===========================================================  
+  Section Heading
+=============================================================*/
+.cs_section_heading_style_1,
+.cs_section_heading_style_2,
+.cs_section_heading_style_3 {
+  .cs_section_title {
+    span {
+      font-weight: 700;
+    }
+  }
+}
+
+.cs_section_heading_style_2 {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  .cs_section_heading_right {
+    width: min(50%, 600px);
+    padding-inline-start: 40px;
+    border-inline-start: 1px solid currentColor;
+  }
+
+  @media (max-width: 991px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+
+    .cs_section_heading_right {
+      width: 100%;
+      padding-inline-start: 0;
+      border-inline-start: 0;
+    }
+  }
+}
+
+/*===========================================================  
+  07. Preloader
+=============================================================*/
+.cs_preloader {
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  inset-inline-start: 0;
+  top: 0;
+  z-index: 999999;
+  background-color: var(--secondary-color);
+
+  .cs_preloader_icon {
+    width: 90px;
+    height: 90px;
+    border-radius: 100%;
+    position: relative;
+    color: var(--primary-color);
+    border: 3px solid var(--primary-color);
+
+    &::before {
+      content: "\f004";
+      font-size: inherit;
+      font-weight: 900;
+      color: var(--primary-color);
+      font-family: "Font Awesome 7 Free";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: heartFill 1s linear infinite;
+    }
+  }
+
+  .cs_preloader_text {
+    position: relative;
+    color: var(--primary-color);
+    font-family: var(--primary-font);
+  }
+}
+
+@keyframes heartFill {
+  100% {
+    font-weight: 400;
+  }
+}
+
+/*===========================================================
+  Counter (rolling digits)
+=============================================================*/
+.cs_counter {
+  display: inline-block;
+  position: relative;
+  vertical-align: middle;
+  line-height: 1.1em;
+}
+
+.cs_counter_label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.cs_counter_reel {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.cs_counter_wheel {
+  display: inline-block;
+  height: 1.1em;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.cs_counter_strip {
+  display: block;
+
+  > span {
+    display: block;
+    width: fit-content;
+    margin-inline: auto;
+  }
+}
+
+/*===========================================================
+  Accessibility helpers
+=============================================================*/
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--cs-focus-color, var(--primary-color));
+  outline-offset: 3px;
+}
+
+input:focus,
+input:focus-visible,
+textarea:focus,
+textarea:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.cs_hero_style_1,
+.cs_hero_style_2,
+.cs_newsletter_style_2,
+.cs_video_block,
+.cs_card_style_1 {
+  --cs-focus-color: var(--light-fixed-color);
+}
+
+.cs_skip_link {
+  position: fixed;
+  top: 12px;
+  inset-inline-start: 12px;
+  z-index: 1000000;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--on-brand-color);
+  background-color: var(--brand-color);
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+
+  &:focus {
+    transform: translateY(0);
+    color: var(--on-brand-color);
+  }
+}
+
+.no-js {
+  .cs_preloader {
+    display: none;
+  }
+
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/*===========================================================
+  All Common Hide Components
+=============================================================*/
+@media (max-width: 991px) {
+  br {
+    display: none;
+  }
+}
+
+/*===========================================================  
+  All Common Animations
+=============================================================*/
+@keyframes pulse-border {
+  100% {
+    transform: translate(-50%, -50%) scale(1.3);
+    opacity: 0;
+  }
+}
+
+@keyframes criss-cross-left {
+  0% {
+    left: -32px;
+  }
+
+  50% {
+    left: 50%;
+    width: 20px;
+    height: 20px;
+  }
+
+  100% {
+    left: 50%;
+    width: 375px;
+    height: 375px;
+  }
+}
+
+@keyframes criss-cross-right {
+  0% {
+    right: -32px;
+  }
+
+  50% {
+    right: 50%;
+    width: 20px;
+    height: 20px;
+  }
+
+  100% {
+    right: 50%;
+    height: 375px;
+    width: 375px;
+  }
+}

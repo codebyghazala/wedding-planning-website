@@ -1,0 +1,572 @@
+/*=========================================================
+  10. Cards
+===========================================================*/
+.cs_card_style_1 {
+  overflow: hidden;
+  border-radius: 500px 500px 0px 0px;
+  border: 1px solid transparent;
+  transition: all 0.6s ease;
+
+  .cs_card_thumbnail {
+    border-radius: inherit;
+    display: block;
+    overflow: hidden;
+    background-color: var(--gray-color);
+
+    img {
+      height: 100%;
+      width: 100%;
+      border-radius: inherit;
+      transition: all 0.6s ease;
+    }
+  }
+
+  .cs_card_title {
+    font-family: var(--primary-font);
+    font-weight: 500;
+    line-height: 1.2em;
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: all 0.6s ease;
+  }
+
+  .cs_card_details {
+    position: absolute;
+    bottom: 0;
+    visibility: hidden;
+    opacity: 0;
+    padding: 0 24px 24px;
+    transform: translateY(50px);
+    transition: all 0.6s ease;
+
+    p {
+      margin-bottom: 56px;
+    }
+  }
+
+  &:hover {
+    border-color: var(--primary-color);
+
+    .cs_card_thumbnail img {
+      opacity: 0;
+    }
+
+    .cs_card_title {
+      opacity: 0;
+    }
+
+    .cs_card_details {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+  }
+
+  @media (max-width: 1199px) {
+    .cs_card_details {
+      p {
+        margin-bottom: 30px;
+      }
+    }
+  }
+
+  @media (max-width: 767px) {
+    .cs_card_details {
+      padding: 0 12px 12px;
+
+      p {
+        margin-bottom: 16px;
+      }
+    }
+  }
+}
+
+.cs_card_style_2 {
+  overflow: hidden;
+  border-radius: 500px 500px 0px 0px;
+
+  .cs_card_thumbnail {
+    height: 100%;
+    width: 100%;
+    z-index: 0;
+    border-radius: inherit;
+    overflow: hidden;
+    opacity: 0;
+    transition: all 0.3s ease;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: inherit;
+      transition: all 0.3s ease;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: rgba(108, 78, 63, 0.5);
+    }
+  }
+
+  .cs_card_icon {
+    padding: 86px 50px 46px;
+    border: 1px solid var(--primary-color);
+    border-radius: 500px 500px 0 0;
+    position: relative;
+    z-index: 2;
+  }
+
+  .cs_card_details {
+    margin-top: 24px;
+    position: relative;
+    z-index: 2;
+  }
+
+  &:hover {
+    .cs_card_thumbnail {
+      opacity: 1;
+    }
+  }
+
+  @media (max-width: 575px) {
+    width: min(100%, 280px);
+    margin: 0 auto;
+  }
+}
+
+.cs_card_style_3,
+.cs_card_style_4 {
+  .cs_card_thumbnail {
+    display: block;
+    width: 51%;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+    border: 16px solid var(--surface-color);
+
+    img {
+      display: block;
+      width: 100%;
+      transition: all 0.6s ease;
+    }
+
+    &:hover {
+      img {
+        transform: scale(1.05);
+      }
+    }
+  }
+
+  .cs_card_details {
+    background: var(--gray-color);
+    width: 73%;
+    margin-top: -253px;
+    position: relative;
+
+    &::after {
+      content: "";
+      width: 28%;
+      height: 1px;
+      position: absolute;
+      bottom: 56px;
+      opacity: 0.5;
+      background-color: var(--primary-color);
+    }
+
+    .cs_card_title {
+      margin-bottom: 28px;
+    }
+
+    .cs_card_subtitle {
+      margin-bottom: 56px;
+    }
+
+    .cs_card_title a {
+      background-repeat: no-repeat;
+      background-image: linear-gradient(90deg,
+          currentColor 0,
+          currentColor 100%);
+      transition: background-size 0.42s cubic-bezier(0.49, 0.49, 0.08, 1),
+        color 0.27s ease-out;
+      background-position: 100% calc(100% - 0px);
+      background-size: 0 1px;
+
+      &:hover {
+        background-size: 100% 2px;
+        background-position: 0 calc(100% - 0px);
+      }
+    }
+  }
+
+  @media (max-width: 1199px) {
+    .cs_card_thumbnail {
+      width: 100%;
+    }
+
+    .cs_card_details {
+      width: 100%;
+
+      .cs_card_title {
+        margin-bottom: 16px;
+      }
+
+      .cs_card_subtitle {
+        margin-bottom: 24px;
+      }
+
+      &::after {
+        display: none;
+      }
+    }
+  }
+}
+
+.cs_card_style_3 {
+  .cs_card_details {
+    margin-inline-start: auto;
+    padding: 56px;
+    padding-inline-start: 29%;
+
+    &::after {
+      inset-inline-start: 45px;
+    }
+  }
+
+  @media (max-width: 1199px) {
+    .cs_card_details {
+      margin-top: 30px;
+      padding: 30px 30px 40px;
+      margin-inline-start: initial;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .cs_card_details {
+      padding: 30px 15px 40px;
+    }
+  }
+}
+
+.cs_card_style_4 {
+  .cs_card_thumbnail {
+    margin-inline-start: auto;
+  }
+
+  .cs_card_details {
+    padding: 56px;
+    padding-inline-end: 29%;
+
+    &::after {
+      inset-inline-end: 45px;
+    }
+  }
+
+  @media (max-width: 1199px) {
+    .cs_card_details {
+      margin-top: 30px;
+      padding: 30px 30px 40px;
+      margin-inline-end: initial;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .cs_card_details {
+      padding: 30px 15px 40px;
+    }
+  }
+}
+
+.cs_card_style_5 {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 80px 24px 24px;
+  border-radius: 500px 500px 0 0;
+  transition: all 0.4s ease-in-out;
+
+  .cs_section_title {
+    transition: all 0.4s ease;
+  }
+
+  .cs_card_head {
+    p {
+      padding-bottom: 8px;
+      letter-spacing: 8px;
+    }
+  }
+
+  .cs_card_feature_list {
+    li {
+      padding: 20px 0;
+      position: relative;
+      transition: all 0.4s ease;
+
+      &::before {
+        content: "";
+        width: 100%;
+        height: 1px;
+        position: absolute;
+        inset-inline-start: 0;
+        bottom: 0;
+        opacity: 0.3;
+        transition: all 0.4s ease;
+        background-color: var(--primary-color);
+      }
+
+      &:first-child {
+        padding-top: 0;
+      }
+
+      &:last-child {
+        padding-bottom: 0;
+
+        &::before {
+          display: none;
+        }
+      }
+    }
+  }
+
+  .cs_price {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 40px;
+    padding-bottom: 24px;
+
+    p {
+      &:first-child {
+        opacity: 0.88;
+      }
+    }
+  }
+
+  .cs_btn_style_1 {
+    margin-top: auto;
+
+    span {
+      display: inline-block;
+      text-shadow: 0px 50px 0px currentColor;
+      transition: transform 0.7s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+
+  &:hover {
+    background-color: var(--brand-color);
+    color: var(--on-brand-color);
+
+    .cs_section_title {
+      color: var(--on-brand-color);
+    }
+
+    .cs_card_feature_list {
+      li {
+        &::before {
+          background-color: var(--on-brand-color);
+        }
+      }
+    }
+
+    .cs_btn_style_1 {
+      background-color: var(--light-fixed-color);
+      color: var(--dark-fixed-color);
+
+      &:hover span {
+        transform: translateY(-50px);
+      }
+    }
+  }
+}
+
+.cs_card_style_6 {
+  .cs_card_thumbnail {
+    width: min(100%, 920px);
+
+    img {
+      width: 100%;
+    }
+  }
+
+  .cs_card_details {
+    width: 74%;
+    min-height: 585px;
+    margin-inline-start: auto;
+    margin-top: -31%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--gray-color);
+    padding: 64px;
+
+    .cs_card_title {
+      margin-top: auto;
+    }
+
+    .cs_card_icon {
+      position: absolute;
+      top: 64px;
+      inset-inline-end: 64px;
+    }
+  }
+
+  .cs_package_details {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+
+    .cs_total_price {
+      .cs_section_title {
+        padding-bottom: 16px;
+      }
+
+      .cs_btn {
+        margin-top: 28px;
+      }
+    }
+
+    .cs_package_details_icon {
+      width: 152px;
+      height: 152px;
+      background-color: var(--gray-color);
+      border-radius: 0 500px 0 0;
+    }
+
+    .cs_package_price {
+      ul {
+        >li {
+          display: flex;
+          gap: 104px;
+          margin-bottom: 16px;
+
+          &:last-child {
+            margin-bottom: 0;
+            gap: 64px;
+          }
+
+          ol {
+            li:not(:last-child) {
+              margin-bottom: 8px;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  @media (max-width: 1399px) {
+    .cs_card_details {
+      width: 90%;
+      min-height: 570px;
+      margin-top: -34%;
+
+      .cs_card_icon {
+        inset-inline-end: 20px;
+      }
+    }
+  }
+
+  @media (max-width: 1199px) {
+    .cs_card_thumbnail {
+      width: 100%;
+      margin-bottom: 30px;
+    }
+
+    .cs_card_details {
+      width: 100%;
+      margin-top: 0;
+      padding: 30px;
+      min-height: auto;
+
+      .cs_card_icon {
+        display: none;
+      }
+    }
+  }
+
+  @media (max-width: 991px) {
+    .cs_package_details {
+      flex-wrap: wrap;
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .cs_package_details_icon {
+      display: none;
+    }
+  }
+
+  @media (max-width: 676px) {
+    .cs_package_details .cs_package_price ul>li:last-child {
+      flex-direction: column;
+      gap: 15px !important;
+
+      ol {
+        padding-inline-start: 20px !important;
+      }
+    }
+  }
+}
+
+.cs_card_style_7 {
+  padding-top: 56px;
+
+  .cs_card_thumbnail {
+    width: 63%;
+    margin-inline-start: auto;
+    position: relative;
+    z-index: 1;
+
+    img {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .cs_card_details {
+    width: 66%;
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0;
+    padding-block: 56px;
+    padding-inline: 56px 37%;
+    background-color: var(--gray-color);
+  }
+
+  @media (max-width: 1199px) {
+    .cs_card_thumbnail {
+      width: 60%;
+    }
+
+    .cs_card_details {
+      padding-block: 30px;
+      padding-inline: 30px 28%;
+    }
+  }
+
+  @media (max-width: 991px) {
+    padding-top: 0;
+
+    .cs_card_thumbnail {
+      width: 100%;
+
+      img {
+        min-height: 170px;
+      }
+    }
+
+    .cs_card_details {
+      width: 100%;
+      padding: 30px;
+      position: initial;
+    }
+  }
+}
